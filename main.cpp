@@ -45,5 +45,11 @@ int main() {
     std::cout << colex::st_strikethrough << "hello world" << colex::reset << std::endl;
     std::cout << colex::custom_fg_color(255, 64, 0) << "hello world" << colex::reset << std::endl;
     std::cout << colex::custom_bg_color(255, 64, 0) << "hello world" << colex::reset << std::endl;
+
+    const auto merged_1 = colex::fg_red & colex::bg_blue & colex::st_bold;
+    std::cout << merged_1 << "hello world" << colex::reset << std::endl;
+    const auto merged_2 = colex::fg_green & colex::bg_yellow & colex::st_italic;
+    std::cout << merged_2 << "hello world" << colex::reset << std::endl;
+
     return 0;
 }
