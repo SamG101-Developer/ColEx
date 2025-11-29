@@ -1,7 +1,9 @@
-#pragma once
-#include <colex/format.hpp>
+export module colex.common;
+import colex.format;
+import std;
 
-namespace colex {
+
+export namespace colex {
     inline const auto fg_black = Format("\033[30m");
     inline const auto fg_red = Format("\033[31m");
     inline const auto fg_green = Format("\033[32m");

@@ -1,8 +1,9 @@
-#pragma once
-#include <cstdint>
-#include <colex/format.hpp>
+export module colex.custom;
+import colex.format;
+import std;
 
-namespace colex {
+
+export namespace colex {
     inline auto custom_fg_color(const std::uint8_t r, const std::uint8_t g, const std::uint8_t b) -> Format {
         return Format("\033[38;2;" + std::to_string(r) + ";" + std::to_string(g) + ";" + std::to_string(b) + "m");
     }

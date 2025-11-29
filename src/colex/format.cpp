@@ -1,8 +1,8 @@
-#pragma once
-#include <string>
+export module colex.format;
+import std;
 
 
-namespace colex {
+export namespace colex {
     class Format {
         std::string m_code;
 
