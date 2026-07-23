@@ -1,7 +1,6 @@
 export module colex.format;
 import std;
 
-
 export namespace colex {
     class Format {
         std::string m_code;

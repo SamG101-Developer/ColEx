@@ -2,7 +2,6 @@ export module colex.common;
 import colex.format;
 import std;
 
-
 export namespace colex {
     inline const auto fg_black = Format("\033[30m");
     inline const auto fg_red = Format("\033[31m");
@@ -51,4 +50,8 @@ export namespace colex {
     inline const auto st_reverse = Format("\033[7m");
     inline const auto st_hidden = Format("\033[8m");
     inline const auto st_strikethrough = Format("\033[9m");
+
+    inline const auto st_hyperlink = [](const std::string_view url) {
+        return Format("\033]8;;" + std::string(url) + "\033\\");
+    };
 }
