@@ -6,6 +6,11 @@ project(ColEx VERSION 0.1.0 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_MODULE_STD ON)
 
+if (NOT MSVC)
+  # https://gcc.gnu.org/bugzilla/show_bug.cgi?id=127228
+  add_compile_options(-fvisibility-inlines-hidden)
+endif ()
+
 # Collect source files.
 file(GLOB_RECURSE PUBLIC_HEADERS CONFIGURE_DEPENDS headers/*.hpp)
 file(GLOB_RECURSE MODULE_SOURCES CONFIGURE_DEPENDS sources/*.cpp)
@@ -17,18 +22,15 @@ target_sources(${PROJECT_NAME} PUBLIC
 
 target_compile_features(
   ${PROJECT_NAME}
-  PUBLIC $<$<NOT:$<CXX_COMPILER_ID:MSVC>>:cxx_std_26>
-)
+  PUBLIC $<$<NOT:$<CXX_COMPILER_ID:MSVC>>:cxx_std_26>)
 
 target_compile_features(
   ${PROJECT_NAME}
-  PUBLIC $<$<CXX_COMPILER_ID:MSVC>:cxx_std_23>
-)
+  PUBLIC $<$<CXX_COMPILER_ID:MSVC>:cxx_std_23>)
 
 target_compile_options(
   ${PROJECT_NAME}
-  PUBLIC $<$<CXX_COMPILER_ID:MSVC>:/std:c++latest /Zc:preprocessor>
-)
+  PUBLIC $<$<CXX_COMPILER_ID:MSVC>:/std:c++latest /Zc:preprocessor>)
 
 # Create the ColEx library, and link 3rd party libraries.
 target_include_directories(${PROJECT_NAME} PUBLIC
